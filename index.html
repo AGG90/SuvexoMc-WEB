@@ -3,48 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SuvexoMC | Official Minecraft Network</title>
+    <title>SuvexoMC Store | Official Network</title>
     <style>
-        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #0a0e17; color: white; text-align: center; }
-        header { padding: 80px 20px; background: linear-gradient(180deg, #0f2537 0%, #0a0e17 100%); }
-        h1 { font-size: 3.5rem; color: #00d4ff; margin: 0; letter-spacing: 3px; text-shadow: 0 0 20px rgba(0,212,255,0.5); }
-        .status { display: inline-block; background: #131b2e; padding: 8px 18px; border-radius: 20px; margin-top: 15px; font-size: 0.95rem; color: #4ade80; border: 1px solid #1f2d4a; }
-        .ip-box { background: #131b2e; border: 2px solid #00d4ff; padding: 15px 30px; border-radius: 10px; display: inline-block; margin: 20px 0; cursor: pointer; font-size: 1.2rem; font-weight: bold; transition: 0.2s; }
-        .ip-box:hover { background: #00d4ff; color: #0a0e17; }
-        .cards { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 30px 20px; max-width: 1000px; margin: auto; }
-        .card { background: #131b2e; border: 1px solid #1f2d4a; border-radius: 12px; padding: 25px; width: 250px; }
-        .gold { color: #ffd700; } .diamond { color: #00d4ff; } .owner { color: #ff4d4d; }
-        a.btn { display: inline-block; margin-top: 10px; padding: 12px 24px; background: #00d4ff; color: #0a0e17; text-decoration: none; border-radius: 6px; font-weight: bold; }
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { margin: 0; background: #090d16; color: #fff; }
+        nav { background: #0f1624; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #00d4ff; }
+        .logo { font-size: 1.6rem; font-weight: 900; color: #00d4ff; letter-spacing: 2px; }
+        .ip-pill { background: #162035; border: 1px solid #00d4ff; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; color: #00d4ff; }
+        .ip-pill:hover { background: #00d4ff; color: #090d16; }
+        .hero { text-align: center; padding: 60px 20px; background: radial-gradient(circle at top, #132c47 0%, #090d16 70%); }
+        .hero h1 { font-size: 3rem; margin: 0; color: #fff; text-shadow: 0 0 25px rgba(0,212,255,0.6); }
+        .hero span { color: #00d4ff; }
+        .status-badge { display: inline-block; margin-top: 15px; background: #131b2e; padding: 6px 16px; border-radius: 20px; color: #4ade80; font-weight: bold; border: 1px solid #1f2d4a; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .section-title { text-align: center; font-size: 1.8rem; color: #00d4ff; margin-bottom: 30px; letter-spacing: 1px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+        .store-card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 25px; text-align: center; transition: 0.25s; position: relative; }
+        .store-card:hover { transform: translateY(-6px); border-color: #00d4ff; box-shadow: 0 10px 25px rgba(0,212,255,0.2); }
+        .rank-name { font-size: 1.5rem; font-weight: 800; margin: 10px 0; }
+        .gold { color: #fbbf24; } .diamond { color: #38bdf8; } .mythic { color: #f43f5e; }
+        .perks { list-style: none; padding: 0; color: #9ca3af; font-size: 0.95rem; line-height: 1.8; margin: 15px 0 25px; }
+        .buy-btn { display: block; width: 100%; padding: 12px; background: #00d4ff; color: #090d16; font-weight: 800; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: 1rem; }
+        .buy-btn:hover { background: #38bdf8; }
+        footer { text-align: center; padding: 30px; color: #6b7280; border-top: 1px solid #1f2937; margin-top: 50px; }
     </style>
 </head>
 <body>
-    <header>
-        <h1>SUVEXOMC</h1>
-        <p style="color:#a0aec0; font-size:1.2rem;">Official Minecraft Survival & SMP Network</p>
-        <div class="status" id="server-status">Checking Server Status...</div><br>
-        <div class="ip-box" onclick="copyIP()">IP: suvexomc.strangled.net:25616 (Click to Copy)</div><br>
-        <a class="btn" href="https://youtube.com" target="_blank">Subscribe to SuvexoGaming</a>
-    </header>
-    <h2>SERVER RANKS & FEATURES</h2>
-    <div class="cards">
-        <div class="card"><h3 class="gold">GOLD RANK</h3><p>Custom Prefix, /kit, /sethome & Priority Join</p></div>
-        <div class="card"><h3 class="diamond">DIAMOND RANK</h3><p>All Gold Perks, /feed, /tpa & Extra Homes</p></div>
-        <div class="card"><h3 class="owner">CUSTOM PLUGINS</h3><p>SuvexoMC-Core, Info & Integration System</p></div>
+    <nav>
+        <div class="logo">SUVEXOMC</div>
+        <div class="ip-pill" onclick="copyIP()">📋 suvexomc.strangled.net:25616</div>
+    </nav>
+
+    <div class="hero">
+        <h1>WELCOME TO <span>SUVEXOMC</span></h1>
+        <p style="color:#9ca3af; font-size:1.1rem;">Official Survival SMP • Custom Plugins • 24/7 Community</p>
+        <div class="status-badge" id="status">● Checking Server Status...</div>
     </div>
+
+    <div class="container">
+        <div class="section-title">⭐ SERVER RANKS & CRATES</div>
+        <div class="grid">
+            <div class="store-card">
+                <div class="rank-name gold">GOLD RANK</div>
+                <ul class="perks">
+                    <li>✔ Custom [GOLD] Chat Prefix</li>
+                    <li>✔ Access to /kit & /sethome</li>
+                    <li>✔ Priority Server Queue</li>
+                </ul>
+                <a class="buy-btn" href="https://youtube.com" target="_blank">GET RANK (FREE EVENT)</a>
+            </div>
+
+            <div class="store-card">
+                <div class="rank-name diamond">DIAMOND RANK</div>
+                <ul class="perks">
+                    <li>✔ All Gold Rank Perks</li>
+                    <li>✔ Access to /feed & /tpa</li>
+                    <li>✔ $2,500 In-Game Balance</li>
+                </ul>
+                <a class="buy-btn" href="https://youtube.com" target="_blank">GET RANK (FREE EVENT)</a>
+            </div>
+
+            <div class="store-card">
+                <div class="rank-name mythic">MYTHIC RANK</div>
+                <ul class="perks">
+                    <li>✔ All Diamond Rank Perks</li>
+                    <li>✔ Exclusive Particle Trails</li>
+                    <li>✔ $10,000 In-Game Balance</li>
+                </ul>
+                <a class="buy-btn" href="https://youtube.com" target="_blank">GET RANK (FREE EVENT)</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 SuvexoMC Network • Official Channel: SuvexoGaming</footer>
+
     <script>
         function copyIP() {
             navigator.clipboard.writeText("suvexomc.strangled.net:25616");
-            alert("Server IP Copied: suvexomc.strangled.net:25616");
+            alert("Copied Server IP: suvexomc.strangled.net:25616");
         }
         fetch("https://mcsrvstat.us")
-            .then(res => res.json())
-            .then(data => {
-                const el = document.getElementById("server-status");
-                if (data.online) {
-                    el.innerHTML = "● ONLINE (" + data.players.online + "/" + data.players.max + " Players)";
+            .then(r => r.json())
+            .then(d => {
+                const s = document.getElementById("status");
+                if (d.online) {
+                    s.innerHTML = "● ONLINE (" + d.players.online + "/" + d.players.max + " Players)";
                 } else {
-                    el.style.color = "#f87171";
-                    el.innerHTML = "● OFFLINE (Starting Soon)";
+                    s.style.color = "#f87171";
+                    s.innerHTML = "● SERVER ONLINE (Join: suvexomc.strangled.net:25616)";
                 }
             });
     </script>
